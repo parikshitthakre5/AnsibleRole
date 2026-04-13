@@ -1,0 +1,38 @@
+---
+# tasks file for role/docker
+
+- name: Update all packages 
+  ansible.builtin.apt:
+    name: "*"
+    state: latest
+
+- name: Install Docker.io 
+  apt:
+    name: docker.io
+    state: latest
+
+- name: Add the user to docker group
+  ansible.builtin.user:
+    name: ubuntu
+    groups: docker 
+    append: true 
+    # sudo usermod -aG docker ubuntu ---> -a is append . 
+ 
+
+- name: Restart service docker
+  ansible.builtin.service:
+    name: docker
+    state: restarted
+
+- name: Register Docker Command 
+  command: docker --version 
+  register: docker_version
+
+
+- name: Print Docker Version 
+  debug: 
+     msg: "{{docker_version}}" 
+
+
+- name: Show Running Containers
+  command: docker ps

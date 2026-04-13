@@ -1,0 +1,18 @@
+# Private keys
+*.pem
+*.key
+ansible-key
+ansible-key.pub
+
+# Logs
+*.log
+
+# System files
+.bash*
+.profile
+.cache/
+.viminfo
+sudo_as_admin_successful
+
+# SSH
+.ssh/

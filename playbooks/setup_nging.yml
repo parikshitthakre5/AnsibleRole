@@ -1,0 +1,25 @@
+- name: Setup Nginx with Custom File 
+  hosts: servers
+  become: yes
+  
+  tasks: 
+    - name: Install Nginx 
+      apt:
+        name: nginx 
+        state: present
+
+    - name: Copy the custom html file
+      ansible.builtin.copy:
+        src: /home/ubuntu/playbooks/index.html 
+        dest: /var/www/html
+        
+
+    - name: Reload service nginx, in all cases
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded 
+ 
+    - name: Restart service nginx, in all cases
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
